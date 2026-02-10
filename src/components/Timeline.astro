@@ -1,0 +1,75 @@
+---
+const milestones = [
+  {
+    period: '2025 — Present',
+    role: 'Member of Technical Staff',
+    org: 'Microsoft Superintelligence',
+    orgUrl: 'https://microsoft.ai/superintelligence/',
+    description: 'Designing pre-training data pipelines and chain-of-thought reasoning RL methods for foundation models.',
+  },
+  {
+    period: '2023 — 2025',
+    role: 'Founding Research Scientist',
+    org: 'Augment Code',
+    orgUrl: 'https://www.augmentcode.com',
+    description: 'Led ML research behind "Next Edit" feature. Built code completion models and static-analysis-augmented retrieval.',
+  },
+  {
+    period: 'Summer 2020',
+    role: 'PhD Software Engineer Intern',
+    org: 'Facebook',
+    description: 'Trained expression-level code autocomplete models based on GPT-2.',
+  },
+  {
+    period: '2018 — 2023',
+    role: 'PhD in Computer Science',
+    org: 'UT Austin',
+    descriptionHtml: 'Published at ICLR (spotlight), OOPSLA, FSE. Advisors: <a href="https://www.cs.utexas.edu/~isil/" target="_blank" rel="noopener noreferrer" class="accent-text hover:underline underline-offset-2 transition-colors">Isil Dillig</a> &amp; <a href="https://gregdurrett.github.io" target="_blank" rel="noopener noreferrer" class="accent-text hover:underline underline-offset-2 transition-colors">Greg Durrett</a>.',
+  },
+  {
+    period: '2013 — 2017',
+    role: 'BSc in Physics',
+    org: 'USTC',
+    description: 'University of Science and Technology of China. Foundation in mathematical reasoning and first-principles thinking.',
+  },
+];
+---
+
+<section id="journey" class="relative py-24">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 class="font-heading text-3xl sm:text-4xl font-semibold mb-4 text-center">
+      Journey
+    </h2>
+    <div class="divider mx-auto mb-16"></div>
+
+    <div class="relative">
+      <!-- Timeline line -->
+      <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-border" id="timeline-line"></div>
+
+      {milestones.map((item, i) => (
+        <div class={`relative flex items-start gap-8 mb-14 last:mb-0 timeline-item ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+          <!-- Dot -->
+          <div class="absolute left-4 md:left-1/2 w-2.5 h-2.5 rounded-full bg-accent -translate-x-1/2 mt-2.5 ring-4 ring-bg z-10"></div>
+
+          <!-- Content card -->
+          <div class={`ml-12 md:ml-0 md:w-[calc(50%-2rem)] card p-6 ${i % 2 === 0 ? 'md:mr-auto md:text-right' : 'md:ml-auto md:text-left'}`}>
+            <span class="inline-block text-xs font-mono text-accent tracking-wide mb-2">{item.period}</span>
+            <h3 class="font-heading text-lg font-semibold mb-0.5">{item.role}</h3>
+            <p class="text-sm text-text-muted mb-3">
+              {item.orgUrl ? (
+                <a href={item.orgUrl} target="_blank" rel="noopener noreferrer" class="accent-text hover:underline underline-offset-2 transition-colors">{item.org}</a>
+              ) : (
+                item.org
+              )}
+            </p>
+            {item.descriptionHtml ? (
+              <p class="text-sm text-text-muted/80 leading-relaxed" set:html={item.descriptionHtml} />
+            ) : (
+              <p class="text-sm text-text-muted/80 leading-relaxed">{item.description}</p>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
